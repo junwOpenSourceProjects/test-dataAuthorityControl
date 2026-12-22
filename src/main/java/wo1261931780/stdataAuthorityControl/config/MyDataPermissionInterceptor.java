@@ -8,7 +8,6 @@ import lombok.*;
 import net.sf.jsqlparser.expression.Expression;
 import net.sf.jsqlparser.statement.select.PlainSelect;
 import net.sf.jsqlparser.statement.select.Select;
-import net.sf.jsqlparser.statement.select.SelectBody;
 import net.sf.jsqlparser.statement.select.SetOperationList;
 import org.apache.ibatis.mapping.BoundSql;
 import org.apache.ibatis.mapping.MappedStatement;
@@ -56,12 +55,12 @@ public class MyDataPermissionInterceptor extends JsqlParserSupport implements In
 
 	@Override
 	protected void processSelect(Select select, int index, String sql, Object obj) {
-		SelectBody selectBody = select.getSelectBody();
+		Select selectBody = select.getSelectBody();
 		if (selectBody instanceof PlainSelect) {
 			this.setWhere((PlainSelect) selectBody, (String) obj);
 		} else if (selectBody instanceof SetOperationList) {
 			SetOperationList setOperationList = (SetOperationList) selectBody;
-			List<SelectBody> selectBodyList = setOperationList.getSelects();
+			List<Select> selectBodyList = setOperationList.getSelects();
 			selectBodyList.forEach(s -> this.setWhere((PlainSelect) s, (String) obj));
 		}
 	}

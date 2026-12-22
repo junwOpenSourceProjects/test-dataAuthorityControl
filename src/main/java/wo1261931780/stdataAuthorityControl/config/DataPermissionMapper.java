@@ -38,7 +38,7 @@ public interface DataPermissionMapper<T> extends BaseMapper<T> {
 	 */
 	@Override
 	@UserDataPermission
-	List<T> selectBatchIds(@Param(Constants.COLLECTION) Collection<? extends Serializable> idList);
+	List<T> selectBatchIds(@Param(Constants.COLL) Collection<? extends Serializable> idList);
 
 	/**
 	 * 查询（根据 columnMap 条件）
@@ -47,7 +47,7 @@ public interface DataPermissionMapper<T> extends BaseMapper<T> {
 	 */
 	@Override
 	@UserDataPermission
-	List<T> selectByMap(@Param(Constants.COLUMN_MAP) Map<String, Object> columnMap);
+	List<T> selectByMap(@Param("columnMap") Map<String, Object> columnMap);
 
 	/**
 	 * 根据 entity 条件，查询一条记录
