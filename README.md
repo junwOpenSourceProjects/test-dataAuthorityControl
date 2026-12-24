@@ -6,10 +6,11 @@
 
 | 技术 | 版本 | 说明 |
 |------|------|------|
-| Spring Boot | 3.x | 后端框架 |
+| Spring Boot | 4.2.1 | 后端框架 |
 | Java | 25 | JDK 版本 |
-| MySQL | 8.x | 数据库 |
-| MyBatis | 3.x | ORM 框架 |
+| MyBatis-Plus | 3.5.19 | ORM / 数据权限拦截器 |
+| JSqlParser | 5.4 | SQL 解析（与 mybatis-plus-jsqlparser 3.5.19 对齐） |
+| MySQL | 8.x | 数据库（仅运行时） |
 | Maven | 3.x | 构建工具 |
 
 ## 项目架构
@@ -38,12 +39,16 @@ graph TB
 - **权限拦截**：基于 AOP 实现请求权限拦截
 - **数据过滤**：动态拼接 SQL 实现数据行级权限控制
 - **角色管理**：支持基于角色的数据权限分配
+- **处理器**：`MyDataPermissionHandler`（当前用户 `creator_code` 过滤）、`MyDataPermissionHandler2`（ALL / DEPT / MYSELF）
 
 ## 快速开始
 
 ```bash
 # 编译
 mvn clean compile
+
+# 测试（纯单元测试，不依赖 MySQL）
+mvn -q test
 
 # 运行
 mvn spring-boot:run
